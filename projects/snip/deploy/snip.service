@@ -1,0 +1,12 @@
+[Unit]
+Description=Snip URL shortener
+After=network.target
+
+[Service]
+User=ubuntu
+WorkingDirectory=/home/ubuntu/snip
+ExecStart=/home/ubuntu/snip/.venv/bin/gunicorn --workers 1 --threads 4 --bind 127.0.0.1:8000 app:app
+Restart=always
+
+[Install]
+WantedBy=multi-user.target
